@@ -1,0 +1,98 @@
+{% extends 'shared/base.html' %}
+{% block title %}Booking Detail - VBAMS{% endblock %}
+{% block page_title %}Booking Detail{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-7">
+    <div class="card mb-3">
+      <div class="card-body p-4">
+        <div class="d-flex justify-content-between mb-3">
+          <h6 class="fw-bold text-primary"><i class="fas fa-file-alt me-2"></i>{{ booking.booking_number }}</h6>
+          <span class="badge badge-{{ booking.status }} fs-6">{{ booking.get_status_display }}</span>
+        </div>
+        <table class="table table-borderless table-sm">
+          <tr><td class="text-muted" width="140">Customer Name</td><td class="fw-semibold">{{ booking.user_name }}</td></tr>
+          <tr><td class="text-muted">Mobile</td><td>{{ booking.mobile }}</td></tr>
+          <tr><td class="text-muted">Email</td><td>{{ booking.email|default:"-" }}</td></tr>
+          <tr><td class="text-muted">Vehicle Type</td><td>{{ booking.vehicle_type }}</td></tr>
+          <tr><td class="text-muted">Vehicle No.</td><td>{{ booking.vehicle_number }}</td></tr>
+          <tr><td class="text-muted">Location</td><td>{{ booking.location }}</td></tr>
+          <tr><td class="text-muted">Problem</td><td>{{ booking.problem_description }}</td></tr>
+          <tr><td class="text-muted">Submitted</td><td>{{ booking.created_at|date:"d M Y H:i" }}</td></tr>
+          {% if booking.driver %}
+          <tr><td class="text-muted">Assigned Driver</td><td class="fw-semibold text-success">{{ booking.driver }}</td></tr>
+          {% endif %}
+          {% if booking.admin_remarks %}
+          <tr><td class="text-muted">Remarks</td><td>{{ booking.admin_remarks }}</td></tr>
+          {% endif %}
+        </table>
+      </div>
+    </div>
+    <a href="{% url 'admin_bookings' %}" class="btn btn-outline-secondary"><i class="fas fa-arrow-left me-2"></i>Back to Bookings</a>
+  </div>
+
+  <div class="col-md-5">
+    {% if booking.status == 'pending' %}
+    <div class="card mb-3">
+      <div class="card-body p-4">
+        <h6 class="fw-bold text-success mb-3"><i class="fas fa-check me-2"></i>Approve Request</h6>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="approve">
+          <div class="mb-3">
+            <label class="form-label">Remarks (optional)</label>
+            <textarea name="remarks" class="form-control" rows="2" placeholder="Any notes..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-success w-100"><i class="fas fa-check me-2"></i>Approve</button>
+        </form>
+      </div>
+    </div>
+    <div class="card mb-3">
+      <div class="card-body p-4">
+        <h6 class="fw-bold text-danger mb-3"><i class="fas fa-times me-2"></i>Reject Request</h6>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="reject">
+          <div class="mb-3">
+            <label class="form-label">Reason for Rejection *</label>
+            <textarea name="remarks" class="form-control" rows="2" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-danger w-100"><i class="fas fa-times me-2"></i>Reject</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if booking.status == 'approved' %}
+    <div class="card">
+      <div class="card-body p-4">
+        <h6 class="fw-bold text-primary mb-3"><i class="fas fa-user-check me-2"></i>Assign Driver</h6>
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="action" value="assign">
+          <div class="mb-3">
+            <label class="form-label">Select Driver *</label>
+            <select name="driver_id" class="form-select" required>
+              <option value="">-- Choose a Driver --</option>
+              {% for driver in drivers %}
+              <option value="{{ driver.id }}">{{ driver }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <button type="submit" class="btn btn-primary w-100"><i class="fas fa-paper-plane me-2"></i>Assign Driver</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if booking.status not in 'pending,approved' %}
+    <div class="card">
+      <div class="card-body p-4 text-center text-muted">
+        <i class="fas fa-info-circle fa-2x mb-2"></i>
+        <p class="mb-0">This booking is <strong>{{ booking.get_status_display }}</strong>. No further actions needed.</p>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

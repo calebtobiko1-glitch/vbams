@@ -1,0 +1,35 @@
+{% extends 'shared/base.html' %}
+{% block title %}Driver Responses - VBAMS{% endblock %}
+{% block page_title %}Driver Responses{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h6 class="fw-bold mb-3 text-primary"><i class="fas fa-comments me-2"></i>Driver Status Updates</h6>
+    {% if responses %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr><th>#</th><th>Booking No.</th><th>Driver</th><th>Status Update</th><th>Remarks</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          {% for r in responses %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><strong>{{ r.booking.booking_number }}</strong></td>
+            <td>{{ r.driver }}</td>
+            <td><span class="badge badge-{{ r.status_update }}">{{ r.status_update|title }}</span></td>
+            <td>{{ r.remarks|default:"-" }}</td>
+            <td>{{ r.created_at|date:"d M Y H:i" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="fas fa-comment-slash fa-3x mb-3"></i><p>No driver responses yet.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

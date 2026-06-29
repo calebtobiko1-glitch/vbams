@@ -1,0 +1,47 @@
+{% extends 'shared/base.html' %}
+{% block title %}Search - VBAMS{% endblock %}
+{% block page_title %}Search My Bookings{% endblock %}
+{% block content %}
+<div class="card mb-4">
+  <div class="card-body p-4">
+    <form method="get" class="d-flex gap-2">
+      <input type="text" name="q" value="{{ query }}" class="form-control" placeholder="Search by booking number, name, or mobile...">
+      <button type="submit" class="btn btn-primary px-4"><i class="fas fa-search"></i></button>
+    </form>
+  </div>
+</div>
+{% if query %}
+<div class="card">
+  <div class="card-body">
+    <h6 class="fw-bold mb-3">Results for "{{ query }}"</h6>
+    {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr><th>Booking No.</th><th>Name</th><th>Mobile</th><th>Vehicle</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td><strong>{{ b.booking_number }}</strong></td>
+            <td>{{ b.user_name }}</td>
+            <td>{{ b.mobile }}</td>
+            <td>{{ b.vehicle_type }}</td>
+            <td><span class="badge badge-{{ b.status }}">{{ b.get_status_display }}</span></td>
+            <td>
+              {% if b.status != 'completed' %}
+              <a href="{% url 'driver_update_booking' b.id %}" class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></a>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-4 text-muted"><i class="fas fa-search fa-2x mb-2"></i><p>No results found.</p></div>
+    {% endif %}
+  </div>
+</div>
+{% endif %}
+{% endblock %}

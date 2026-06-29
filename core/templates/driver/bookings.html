@@ -1,0 +1,43 @@
+{% extends 'shared/base.html' %}
+{% block title %}My Bookings - VBAMS{% endblock %}
+{% block page_title %}Assigned Bookings{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h6 class="fw-bold mb-3 text-primary"><i class="fas fa-clipboard-list me-2"></i>My Assigned Bookings</h6>
+    {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr><th>#</th><th>Booking No.</th><th>Customer</th><th>Mobile</th><th>Vehicle</th><th>Location</th><th>Status</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><strong>{{ b.booking_number }}</strong></td>
+            <td>{{ b.user_name }}</td>
+            <td>{{ b.mobile }}</td>
+            <td>{{ b.vehicle_type }} ({{ b.vehicle_number }})</td>
+            <td style="max-width:130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" title="{{ b.location }}">{{ b.location }}</td>
+            <td><span class="badge badge-{{ b.status }}">{{ b.get_status_display }}</span></td>
+            <td>
+              {% if b.status != 'completed' and b.status != 'rejected' %}
+              <a href="{% url 'driver_update_booking' b.id %}" class="btn btn-primary btn-sm"><i class="fas fa-edit"></i> Update</a>
+              {% else %}
+              <span class="text-muted small">Done</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted">
+      <i class="fas fa-inbox fa-3x mb-3"></i><p>No bookings assigned to you yet.</p>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

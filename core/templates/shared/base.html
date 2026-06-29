@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}VBAMS{% endblock %}</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+  :root { --primary:#1a3c6e; --accent:#f5a623; --sidebar-w:240px; }
+  body { background:#f0f2f5; font-family:'Segoe UI',sans-serif; }
+  .sidebar { width:var(--sidebar-w); min-height:100vh; background:var(--primary); position:fixed; top:0; left:0; z-index:100; }
+  .sidebar .brand { padding:20px; color:#fff; font-weight:700; font-size:1.1rem; border-bottom:1px solid rgba(255,255,255,.15); }
+  .sidebar .brand span { color:var(--accent); }
+  .sidebar .nav-link { color:rgba(255,255,255,.75); padding:10px 20px; transition:.2s; }
+  .sidebar .nav-link:hover, .sidebar .nav-link.active { background:rgba(255,255,255,.12); color:#fff; }
+  .sidebar .nav-link i { width:22px; }
+  .main-content { margin-left:var(--sidebar-w); min-height:100vh; }
+  .topbar { background:#fff; padding:14px 24px; box-shadow:0 1px 4px rgba(0,0,0,.08); display:flex; justify-content:space-between; align-items:center; }
+  .topbar h5 { margin:0; color:var(--primary); font-weight:600; }
+  .stat-card { border-radius:12px; padding:22px; color:#fff; margin-bottom:20px; }
+  .stat-card .number { font-size:2.2rem; font-weight:700; }
+  .stat-card .label { opacity:.85; font-size:.9rem; }
+  .card { border:none; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.07); }
+  .btn-primary { background:var(--primary); border-color:var(--primary); }
+  .btn-primary:hover { background:#122c52; border-color:#122c52; }
+</style>
+{% block extra_css %}{% endblock %}
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="sidebar d-flex flex-column">
+  <div class="brand"><i class="fas fa-car-crash me-2"></i>VB<span>AMS</span></div>
+  <nav class="nav flex-column mt-2">
+    {% if user.is_superuser %}
+      <a class="nav-link {% if request.resolver_match.url_name == 'admin_dashboard' %}active{% endif %}" href="{% url 'admin_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'admin_drivers' %}active{% endif %}" href="{% url 'admin_drivers' %}"><i class="fas fa-id-badge"></i> Drivers</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'admin_bookings' %}active{% endif %}" href="{% url 'admin_bookings' %}"><i class="fas fa-clipboard-list"></i> Bookings</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'admin_driver_responses' %}active{% endif %}" href="{% url 'admin_driver_responses' %}"><i class="fas fa-comments"></i> Driver Responses</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'admin_search' %}active{% endif %}" href="{% url 'admin_search' %}"><i class="fas fa-search"></i> Search</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'admin_reports' %}active{% endif %}" href="{% url 'admin_reports' %}"><i class="fas fa-chart-bar"></i> Reports</a>
+    {% else %}
+      <a class="nav-link {% if request.resolver_match.url_name == 'driver_dashboard' %}active{% endif %}" href="{% url 'driver_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'driver_bookings' %}active{% endif %}" href="{% url 'driver_bookings' %}"><i class="fas fa-clipboard-list"></i> My Bookings</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'driver_search' %}active{% endif %}" href="{% url 'driver_search' %}"><i class="fas fa-search"></i> Search</a>
+      <a class="nav-link {% if request.resolver_match.url_name == 'driver_reports' %}active{% endif %}" href="{% url 'driver_reports' %}"><i class="fas fa-chart-bar"></i> Reports</a>
+    {% endif %}
+    <hr style="border-color:rgba(255,255,255,.2);margin:10px 16px;">
+    <a class="nav-link" href="{% url 'update_profile' %}"><i class="fas fa-user"></i> Profile</a>
+    <a class="nav-link" href="{% url 'change_password' %}"><i class="fas fa-key"></i> Change Password</a>
+    <a class="nav-link" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt"></i> Logout</a>
+  </nav>
+</div>
+<div class="main-content">
+  <div class="topbar">
+    <h5>{% block page_title %}Dashboard{% endblock %}</h5>
+    <span class="text-muted"><i class="fas fa-user-circle me-1"></i> {{ user.get_full_name|default:user.username }}</span>
+  </div>
+  <div class="p-4">
+    {% for msg in messages %}
+      <div class="alert alert-{% if msg.tags == 'error' %}danger{% else %}{{ msg.tags }}{% endif %} alert-dismissible fade show">
+        {{ msg }}<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+    {% endfor %}
+    {% block content %}{% endblock %}
+  </div>
+</div>
+{% else %}
+{% block public_content %}{% endblock %}
+{% endif %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

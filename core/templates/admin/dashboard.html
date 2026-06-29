@@ -1,0 +1,87 @@
+{% extends 'shared/base.html' %}
+{% block title %}Admin Dashboard - VBAMS{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#1a3c6e,#2d6ab4);">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="number">{{ total_drivers }}</div>
+          <div class="label">Total Drivers</div>
+        </div>
+        <i class="fas fa-id-badge fa-2x opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#f5a623,#f0801a);">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="number">{{ total_new }}</div>
+          <div class="label">New Requests</div>
+        </div>
+        <i class="fas fa-bell fa-2x opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#28a745,#1e7e34);">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="number">{{ total_approved }}</div>
+          <div class="label">Approved</div>
+        </div>
+        <i class="fas fa-check-circle fa-2x opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#dc3545,#b02a37);">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="number">{{ total_rejected }}</div>
+          <div class="label">Rejected</div>
+        </div>
+        <i class="fas fa-times-circle fa-2x opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#6f42c1,#59359a);">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="number">{{ total_on_the_way }}</div>
+          <div class="label">Driver On The Way</div>
+        </div>
+        <i class="fas fa-truck fa-2x opacity-50"></i>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#17a2b8,#117a8b);">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <div class="number">{{ total_completed }}</div>
+          <div class="label">Completed</div>
+        </div>
+        <i class="fas fa-flag-checkered fa-2x opacity-50"></i>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mt-2">
+  <div class="col-12">
+    <div class="card p-4">
+      <h6 class="fw-bold mb-3 text-primary"><i class="fas fa-tachometer-alt me-2"></i>Quick Actions</h6>
+      <div class="d-flex gap-3 flex-wrap">
+        <a href="{% url 'admin_bookings' %}" class="btn btn-primary"><i class="fas fa-clipboard-list me-2"></i>View All Bookings</a>
+        <a href="{% url 'admin_add_driver' %}" class="btn btn-success"><i class="fas fa-plus me-2"></i>Add New Driver</a>
+        <a href="{% url 'admin_search' %}" class="btn btn-outline-primary"><i class="fas fa-search me-2"></i>Search Bookings</a>
+        <a href="{% url 'admin_reports' %}" class="btn btn-outline-secondary"><i class="fas fa-chart-bar me-2"></i>View Reports</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'shared/base.html' %}
+{% block title %}Request Submitted - VBAMS{% endblock %}
+{% block public_content %}
+<style>
+  body { background:linear-gradient(135deg,#1a3c6e 0%,#2d6ab4 100%); min-height:100vh; display:flex; align-items:center; justify-content:center; }
+  .success-card { background:#fff; border-radius:16px; padding:48px; max-width:520px; width:100%; text-align:center; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  .check-icon { width:80px; height:80px; background:#e8f5e9; border-radius:50%; display:flex; align-items:center; justify-content:center; margin:0 auto 24px; }
+  .check-icon i { font-size:2.5rem; color:#28a745; }
+  .booking-num { background:#f0f4ff; border-radius:10px; padding:16px; margin:20px 0; }
+  .booking-num .label { font-size:.85rem; color:#666; }
+  .booking-num .num { font-size:1.6rem; font-weight:800; color:#1a3c6e; letter-spacing:2px; }
+</style>
+<div class="success-card">
+  <div class="check-icon"><i class="fas fa-check"></i></div>
+  <h3 class="fw-bold text-success">Request Submitted!</h3>
+  <p class="text-muted">Your roadside assistance request has been received. Our team will review and assign a driver shortly.</p>
+  <div class="booking-num">
+    <div class="label">Your Booking Number</div>
+    <div class="num">{{ booking.booking_number }}</div>
+    <div class="label mt-1">Save this number to track your request</div>
+  </div>
+  <table class="table table-sm text-start mt-3">
+    <tr><td class="text-muted">Name</td><td class="fw-semibold">{{ booking.user_name }}</td></tr>
+    <tr><td class="text-muted">Mobile</td><td class="fw-semibold">{{ booking.mobile }}</td></tr>
+    <tr><td class="text-muted">Vehicle</td><td class="fw-semibold">{{ booking.vehicle_type }} - {{ booking.vehicle_number }}</td></tr>
+    <tr><td class="text-muted">Location</td><td class="fw-semibold">{{ booking.location }}</td></tr>
+  </table>
+  <a href="{% url 'home' %}" class="btn btn-primary mt-2 w-100"><i class="fas fa-plus me-2"></i>Submit Another Request</a>
+</div>
+{% endblock %}

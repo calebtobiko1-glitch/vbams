@@ -1,0 +1,53 @@
+{% extends 'shared/base.html' %}
+{% block title %}My Reports - VBAMS{% endblock %}
+{% block page_title %}My Reports{% endblock %}
+{% block content %}
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#1a3c6e,#2d6ab4);">
+      <div class="number">{{ total_assigned }}</div>
+      <div class="label">Total Assigned</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#28a745,#1e7e34);">
+      <div class="number">{{ total_completed }}</div>
+      <div class="label">Completed</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="stat-card" style="background:linear-gradient(135deg,#f5a623,#d4891a);">
+      <div class="number">{{ total_pending }}</div>
+      <div class="label">Pending / In Progress</div>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <h6 class="fw-bold mb-3 text-primary"><i class="fas fa-list me-2"></i>All My Bookings</h6>
+    {% if bookings %}
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr><th>#</th><th>Booking No.</th><th>Customer</th><th>Vehicle</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody>
+          {% for b in bookings %}
+          <tr>
+            <td>{{ forloop.counter }}</td>
+            <td><strong>{{ b.booking_number }}</strong></td>
+            <td>{{ b.user_name }}</td>
+            <td>{{ b.vehicle_type }}</td>
+            <td><span class="badge badge-{{ b.status }}">{{ b.get_status_display }}</span></td>
+            <td>{{ b.created_at|date:"d M Y" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5 text-muted"><i class="fas fa-folder-open fa-3x mb-3"></i><p>No bookings yet.</p></div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

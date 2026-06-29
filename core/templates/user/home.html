@@ -1,0 +1,74 @@
+{% extends 'shared/base.html' %}
+{% block title %}Request Roadside Assistance - VBAMS{% endblock %}
+{% block public_content %}
+<style>
+  body { background:linear-gradient(135deg,#1a3c6e 0%,#2d6ab4 100%); min-height:100vh; }
+  .hero { padding:60px 20px 30px; text-align:center; color:#fff; }
+  .hero h1 { font-size:2.2rem; font-weight:800; }
+  .hero p { font-size:1.1rem; opacity:.9; }
+  .booking-card { background:#fff; border-radius:16px; padding:36px; max-width:700px; margin:0 auto 60px; box-shadow:0 20px 60px rgba(0,0,0,.25); }
+  .form-control:focus, .form-select:focus { border-color:#1a3c6e; box-shadow:0 0 0 .2rem rgba(26,60,110,.2); }
+  .section-title { color:#1a3c6e; font-weight:700; font-size:1rem; text-transform:uppercase; letter-spacing:.5px; border-bottom:2px solid #f5a623; padding-bottom:6px; margin-bottom:20px; }
+  .btn-submit { background:#f5a623; border:none; color:#fff; padding:14px 40px; font-size:1.05rem; font-weight:700; border-radius:8px; width:100%; }
+  .btn-submit:hover { background:#d4891a; color:#fff; }
+  .nav-top { padding:16px 30px; display:flex; justify-content:space-between; align-items:center; }
+  .nav-top .brand { color:#fff; font-weight:800; font-size:1.3rem; }
+  .nav-top .brand span { color:#f5a623; }
+</style>
+<div class="nav-top">
+  <div class="brand"><i class="fas fa-car-crash me-2"></i>VB<span>AMS</span></div>
+  <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm"><i class="fas fa-lock me-1"></i>Staff Login</a>
+</div>
+<div class="hero">
+  <h1><i class="fas fa-tools me-2"></i>Vehicle Breakdown Assistance</h1>
+  <p>Stranded? We're here to help. Fill the form below and help is on the way.</p>
+</div>
+<div class="booking-card">
+  <form method="post">
+    {% csrf_token %}
+    <div class="section-title"><i class="fas fa-user me-2"></i>Your Information</div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Full Name *</label>
+        <input type="text" name="user_name" class="form-control" placeholder="John Doe" required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Mobile Number *</label>
+        <input type="tel" name="mobile" class="form-control" placeholder="+254 700 000 000" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold">Email Address</label>
+        <input type="email" name="email" class="form-control" placeholder="Optional">
+      </div>
+    </div>
+    <div class="section-title"><i class="fas fa-car me-2"></i>Vehicle Information</div>
+    <div class="row g-3 mb-4">
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Vehicle Type *</label>
+        <select name="vehicle_type" class="form-select" required>
+          <option value="">-- Select Type --</option>
+          <option>Car</option>
+          <option>Motorcycle</option>
+          <option>Truck</option>
+          <option>Bus</option>
+          <option>Van</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label fw-semibold">Vehicle Number Plate *</label>
+        <input type="text" name="vehicle_number" class="form-control" placeholder="e.g. KCA 123A" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold">Your Current Location *</label>
+        <input type="text" name="location" class="form-control" placeholder="Street, area, landmark nearby" required>
+      </div>
+      <div class="col-12">
+        <label class="form-label fw-semibold">Describe the Problem *</label>
+        <textarea name="problem_description" class="form-control" rows="4" placeholder="e.g. Car won't start, flat tyre, engine overheating..." required></textarea>
+      </div>
+    </div>
+    <button type="submit" class="btn btn-submit"><i class="fas fa-paper-plane me-2"></i>Submit Request for Help</button>
+  </form>
+</div>
+{% endblock %}
